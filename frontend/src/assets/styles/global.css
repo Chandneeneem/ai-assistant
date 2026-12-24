@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fc;
+    color: #202433;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #171b2b;
+    color: #fff;
+    padding: 25px 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.brand h5 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.new-chat-btn {
+    width: 100%;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: #7658e8;
+    color: white;
+    cursor: pointer;
+}
+
+.sidebar-menu {
+    margin-top: 35px;
+}
+
+.menu-heading {
+    font-size: 11px;
+    color: #858ba0;
+    margin-bottom: 15px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 7px;
+    color: #c4c8d5;
+    cursor: pointer;
+    margin-bottom: 7px;
+}
+
+.menu-item.active {
+    background: #30344a;
+    color: white;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    height: 78px;
+    padding: 15px 30px;
+    border-bottom: 1px solid #e9eaf0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+}
+
+.chat-header h5 {
+    margin: 0 0 4px;
+}
+
+.chat-header span {
+    font-size: 12px;
+    color: #777;
+}
+
+.status {
+    color: #16a36a !important;
+}
+
+.chat-body {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.welcome-section {
+    max-width: 550px;
+    text-align: center;
+}
+
+.welcome-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 22px;
+    background: #eee9ff;
+    color: #7658e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+}
+
+.welcome-section h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.suggestion-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.suggestion-list button {
+    padding: 13px;
+    background: white;
+    border: 1px solid #e5e5ed;
+    border-radius: 9px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.chat-input-wrapper {
+    padding: 20px 30px;
+    text-align: center;
+}
+
+.chat-input {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #dedee8;
+    border-radius: 12px;
+}
+
+.chat-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 8px;
+}
+
+.chat-input button {
+    border: none;
+    background: #7658e8;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 15px;
+}
+
+.chat-input-wrapper small {
+    display: block;
+    margin-top: 10px;
+    color: #999;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 10px;
+    }
+
+    .brand h5,
+    .new-chat-btn,
+    .menu-heading,
+    .menu-item {
+        font-size: 0;
+    }
+
+    .menu-item {
+        justify-content: center;
+    }
+
+    .chat-header {
+        padding: 12px;
+    }
+
+    .chat-input-wrapper {
+        padding: 15px;
+    }
+}
