@@ -1,30 +1,6 @@
 import { Request, Response } from 'express';
 import { signupService, loginService } from '@/services/auth.service';
 
-// export const signup = async (req: Request, res: Response) => {
-//     try {
-//         const result = await signupService(req.body);
-
-//         return res.status(201).json({
-//             success: true,
-//             message: 'Signup successful',
-//             data: result,
-//         });
-//     } catch (error) {
-//         if (error instanceof Error && error.message === 'EMAIL_ALREADY_EXISTS') {
-//             return res.status(409).json({
-//                 success: false,
-//                 message: 'Email already registered',
-//             });
-//         }
-
-//         return res.status(500).json({
-//             success: false,
-//             message: 'Signup failed',
-//         });
-//     }
-// };
-
 export const signup = async (req: Request, res: Response) => {
     try {
         const result = await signupService(req.body);
