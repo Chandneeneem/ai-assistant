@@ -1,102 +1,12 @@
-// import { Link } from 'react-router-dom';
-// import { Bot, User, Mail, Lock } from 'lucide-react';
 
-// function SignupPage() {
-//     const handleSignup = (e: React.FormEvent<HTMLFormElement>) => {
-//         e.preventDefault();
-
-//         // Backend signup API will be integrated here.
-//         console.log('Signup form submitted');
-//     };
-
-//     return (
-//         <div className="auth-container">
-//             <div className="auth-card">
-//                 <div className="auth-brand">
-//                     <div className="auth-logo">
-//                         <Bot size={28} />
-//                     </div>
-//                     <h3>Knowledge AI</h3>
-//                     <p>Create your personal knowledge assistant</p>
-//                 </div>
-
-//                 <div className="auth-heading">
-//                     <h2>Create Account</h2>
-//                     <p>Get started with your AI knowledge assistant.</p>
-//                 </div>
-
-//                 <form onSubmit={handleSignup}>
-//                     <div className="auth-form-group">
-//                         <label>Full Name</label>
-//                         <div className="auth-input">
-//                             <User size={18} />
-//                             <input
-//                                 type="text"
-//                                 placeholder="Enter your name"
-//                                 required
-//                             />
-//                         </div>
-//                     </div>
-
-//                     <div className="auth-form-group">
-//                         <label>Email Address</label>
-//                         <div className="auth-input">
-//                             <Mail size={18} />
-//                             <input
-//                                 type="email"
-//                                 placeholder="Enter your email"
-//                                 required
-//                             />
-//                         </div>
-//                     </div>
-
-//                     <div className="auth-form-group">
-//                         <label>Password</label>
-//                         <div className="auth-input">
-//                             <Lock size={18} />
-//                             <input
-//                                 type="password"
-//                                 placeholder="Create password"
-//                                 minLength={6}
-//                                 required
-//                             />
-//                         </div>
-//                     </div>
-
-//                     <div className="auth-form-group">
-//                         <label>Confirm Password</label>
-//                         <div className="auth-input">
-//                             <Lock size={18} />
-//                             <input
-//                                 type="password"
-//                                 placeholder="Confirm password"
-//                                 minLength={6}
-//                                 required
-//                             />
-//                         </div>
-//                     </div>
-
-//                     <button type="submit" className="auth-submit">
-//                         Create Account
-//                     </button>
-//                 </form>
-
-//                 <div className="auth-footer">
-//                     Already have an account?
-//                     <Link to="/login"> Sign In</Link>
-//                 </div>
-//             </div>
-//         </div>
-//     );
-// }
-
-// export default SignupPage;
-
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Bot, User, Mail, Lock } from 'lucide-react';
 import { useFormik } from 'formik';
+import { isAxiosError } from 'axios';
 
 import { signupValidationSchema } from '@/utils/validations/auth.validation';
+import { useSignup } from '@/services/auth/auth.hooks';
+import { showToast } from '@/components/common/toast/toast';
 
 interface SignupFormValues {
     name: string;
@@ -106,6 +16,9 @@ interface SignupFormValues {
 }
 
 function SignupPage() {
+    const navigate = useNavigate();
+    const signupMutation = useSignup();
+
     const formik = useFormik<SignupFormValues>({
         initialValues: {
             name: '',
@@ -114,9 +27,33 @@ function SignupPage() {
             confirmPassword: '',
         },
         validationSchema: signupValidationSchema,
-        onSubmit: (values) => {
-            // Backend signup API will be integrated here.
-            console.log('Signup form submitted:', values);
+
+        onSubmit: async (values, { setSubmitting, setStatus }) => {
+            try {
+                const response = await signupMutation.mutateAsync({
+                    name: values.name,
+                    email: values.email,
+                    password: values.password,
+                });
+
+                localStorage.setItem('token', response.data.token);
+
+                showToast.success(
+                    response.message || 'Signup successful!'
+                );
+                navigate('/dashboard');
+            } catch (error) {
+
+                if (isAxiosError(error)) {
+                    showToast.error(
+                        error.response?.data?.message || 'Signup failed. Please try again.'
+                    );
+                } else {
+                    showToast.error('Something went wrong. Please try again.');
+                }
+            } finally {
+                setSubmitting(false);
+            }
         },
     });
 
@@ -222,12 +159,20 @@ function SignupPage() {
                             )}
                     </div>
 
+                    {formik.status && (
+                        <div className="alert alert-danger">
+                            {formik.status}
+                        </div>
+                    )}
+
                     <button
                         type="submit"
                         className="auth-submit"
-                        disabled={formik.isSubmitting}
+                        disabled={formik.isSubmitting || signupMutation.isPending}
                     >
-                        Create Account
+                        {signupMutation.isPending
+                            ? 'Creating Account...'
+                            : 'Create Account'}
                     </button>
                 </form>
 

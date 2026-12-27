@@ -8,7 +8,6 @@ function ChatPage() {
                     <h5>AI Knowledge Assistant</h5>
                     <span>Ask anything about your documents</span>
                 </div>
-
                 <span className="status">● AI Ready</span>
             </header>
 
@@ -17,15 +16,12 @@ function ChatPage() {
                     <div className="welcome-icon">
                         <Bot size={36} />
                     </div>
-
                     <h2>Welcome to Knowledge AI</h2>
-
                     <p>
                         Upload your documents and start asking
                         questions. I'll help you find answers
                         from your knowledge base.
                     </p>
-
                     <div className="suggestion-list">
                         <button>
                             <Sparkles size={16} />
