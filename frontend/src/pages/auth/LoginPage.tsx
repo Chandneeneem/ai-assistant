@@ -41,7 +41,7 @@ function LoginPage() {
                 showToast.success(
                     response.message || 'Login successful!'
                 );
-                navigate('/dashboard');
+                navigate('/chat');
             } catch (error) {
                 if (isAxiosError(error)) {
                     showToast.error(

@@ -59,3 +59,23 @@
 // }
 
 // export default ChatPage;
+
+import ChatHeader from '@/components/chat/ChatHeader';
+import ChatWelcome from '@/components/chat/ChatWelcome';
+import ChatInput from '@/components/chat/ChatInput';
+
+function ChatPage() {
+    return (
+        <div className="chat-page">
+            <ChatHeader />
+
+            <div className="chat-body">
+                <ChatWelcome />
+            </div>
+
+            <ChatInput />
+        </div>
+    );
+}
+
+export default ChatPage;
