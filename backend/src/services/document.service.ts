@@ -31,3 +31,12 @@ export const getDocumentsService = async (userId: string) => {
         .select('-filePath')
         .sort({ createdAt: -1 });
 };
+export const getDocumentByIdService = async (
+    documentId: string,
+    userId: string
+) => {
+    return DocumentModel.findOne({
+        _id: documentId,
+        userId,
+    });
+};
