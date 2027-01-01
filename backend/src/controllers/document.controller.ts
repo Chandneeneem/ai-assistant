@@ -157,13 +157,22 @@ return res.status(200).json({
         //     },
         // });
     } 
-    catch (error) {
-        console.error('Document Processing Error:', error);
+    // catch (error) {
+    //     console.error('Document Processing Error:', error);
 
-        return res.status(500).json({
-            success: false,
-            message: 'Document processing failed',
-        });
-    }
+    //     return res.status(500).json({
+    //         success: false,
+    //         message: 'Document processing failed',
+    //     });
+    // }
+    catch (error) {
+    console.error('Document processing error:', error);
+
+    res.status(500).json({
+        success: false,
+        message: 'Document processing failed',
+        error: error instanceof Error ? error.message : 'Unknown error',
+    });
+}
 };
 
